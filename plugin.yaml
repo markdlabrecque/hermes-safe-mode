@@ -1,0 +1,17 @@
+name: hermes-safe-mode
+label: Hermes Safe Mode
+kind: standalone
+version: 0.1.0
+author: markdlabrecque
+homepage: https://github.com/markdlabrecque/hermes-safe-mode
+description: >
+  Guards against destructive recursive deletes. A pre_tool_call hook resolves the real target of
+  recursive deletes (rm -r, find -delete), following home shortcuts, parent-directory hops,
+  symlinks and an earlier cd in the same command, and blocks the
+  command or sends it to Hermes' human-approval gate when it would remove your home directory,
+  any folder directly under it, a folder you protect, or something it cannot resolve. Adds
+  `hermes safe-mode check|status` for dry runs.
+requires_hermes: ">=0.21.6"
+provides_tools: []
+provides_hooks:
+  - pre_tool_call
