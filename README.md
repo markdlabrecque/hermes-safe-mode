@@ -35,9 +35,12 @@ Restart the gateway (or start a new CLI session) so the hook loads.
 Nothing is executed:
 
 ```
-hermes safe-mode check 'rm -rf /home/you/Documents' 'rm -rf /home/you/Documents/test'   # use your own home path
+hermes safe-mode check "<command>" ["<command>" ...]
 hermes safe-mode status
 ```
+
+`check` prints ALLOW, APPROVE or BLOCK for each command and the reason, and exits non-zero if any
+command would be stopped. Add `--cwd DIR` to pretend the command runs from that directory.
 
 ## Configure
 
